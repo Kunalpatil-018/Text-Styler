@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text_Styler</title>
+</head>
+<body>
+    <div class="container">
+~        <div class="row">
+            <div class="col-md-6 pt-5">
+                <h4>Customize Your Text</h4>
+                <input type="text" id="txtio" class="form-control" placeholder="Enter Text">
+                <br><br>
+                <input type="color" id="colorio" class="form-control">
+                <br><br>
+                <input type="number" id="fsizeio" class="form-control" placeholder="Font size (px)">
+                <br><br>
+                <select id="fontfamilyio" class="form-control">
+                    <option value="Arial">Arial</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Verdana">Verdana</option>
+                </select>
+                <br><br>
+                <select id="texttransformio" class="form-control">
+                    <option value="none">None</option>
+                    <option value="uppercase">Uppercase</option>
+                    <option value="Lowercase">Lowercase</option>
+                    <option value="Capitalize">Capitalize</option>
+                </select>
+                <br><br>
+                <button onclick="applystyles()" class="btn-info">Apply Styles</button>
+                <br><br>
+            </div>
+                <div class="d-flex justify-content-center align-items-center vh-100">
+                    <div id="result">Your Styled Text</div>
+                </div>
+                <br>
+        </div>
+    </div>
+
+    <script>
+        function applystyles(){
+            var textvar=document.getElementById("txtio").value;
+            var colorvar=document.getElementById("colorio").value;
+            var fontsizevar=document.getElementById("fsizeio").value+"px";
+            var fontfamailyvar=document.getElementById("fontfamilyio").value;
+            var texttransformvar=document.getElementById("texttransformio").value;
+            var resultvar=document.getElementById("result");
+
+            resultvar.textContent=textvar
+            resultvar.style.color=colorvar
+            resultvar.style.fontSize=fontsizevar
+            resultvar.style.fontFamily=fontfamailyvar
+            resultvar.style.textTransform=texttransformvar
+
+        }
+    </script>
+</body>
+</html>
